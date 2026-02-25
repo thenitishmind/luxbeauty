@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@layer base {
+  :root {
+    --color-bg: #FFFFFF;
+    --color-text: #1a1a2e;
+    --color-card: #ffffff;
+    --color-border: #f0e6e8;
+    --color-muted: #6b7280;
+  }
+
+  .dark {
+    --color-bg: #0f0f1a;
+    --color-text: #f5f5f5;
+    --color-card: #1a1a2e;
+    --color-border: #2d2d4e;
+    --color-muted: #9ca3af;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl border border-white/20 shadow-xl;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .dark .glass-card {
+    background: rgba(26, 26, 46, 0.7);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .luxury-gradient-bg {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  }
+
+  .rose-gradient-bg {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #D4AF37, #F5E6A8, #D4AF37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .product-card {
+    @apply relative overflow-hidden rounded-2xl transition-all duration-500;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  }
+
+  .dark .product-card:hover {
+    box-shadow: 0 25px 50px rgba(212, 175, 55, 0.1);
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-full font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #ec4899, #db2777);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #db2777, #be185d);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(219, 39, 119, 0.3);
+  }
+
+  .btn-gold {
+    @apply px-6 py-3 rounded-full font-semibold text-luxury-charcoal transition-all duration-300;
+    background: linear-gradient(135deg, #D4AF37, #F5E6A8, #D4AF37);
+    background-size: 200% auto;
+  }
+
+  .btn-gold:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+  }
+
+  .input-search {
+    @apply w-full px-4 py-2.5 rounded-full border transition-all duration-300;
+    border-color: var(--color-border);
+    background: var(--color-card);
+    color: var(--color-text);
+  }
+
+  .input-search:focus {
+    @apply outline-none ring-2 ring-primary-400;
+    border-color: transparent;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ec4899, #D4AF37);
+    border-radius: 10px;
+  }
+
+  /* Before/After Slider */
+  .comparison-slider {
+    position: relative;
+    overflow: hidden;
+    cursor: col-resize;
+    border-radius: 1rem;
+  }
+
+  .comparison-slider .slider-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: white;
+    cursor: col-resize;
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .comparison-slider .slider-button {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 11;
+  }
+
+  /* Rating Stars */
+  .star-filled {
+    color: #D4AF37;
+  }
+
+  .star-empty {
+    color: #d1d5db;
+  }
+
+  .dark .star-empty {
+    color: #4b5563;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
